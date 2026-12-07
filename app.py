@@ -52,7 +52,7 @@ GROQ_MODEL = os.environ.get(
 # Separate model for image understanding
 GROQ_VISION_MODEL = os.environ.get(
     "GROQ_VISION_MODEL",
-    "qwen/qwen3.8-27b"
+    "meta-llama/llama-4-scout-17b-16e-instruct"
 ).strip()
 
 GROQ_API_URL = (
