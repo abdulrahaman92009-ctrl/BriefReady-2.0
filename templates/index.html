@@ -1,1 +1,32 @@
-
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf-token" content="{{ csrf }}">
+<title>BriefReady AI — Project clarity, delivered</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static',filename='css/app.css') }}"></head><body>
+<div class="shell"><aside class="sidebar" id="sidebar">
+<div class="brand"><div class="mark">B</div><div><b>briefready</b><small>PROJECT WORKSPACE</small></div></div>
+<button class="new" id="newBtn">＋ &nbsp; New analysis</button><div class="label">WORKSPACE</div>
+<button class="nav active" data-page="analyzer">▤ &nbsp; Brief analyzer</button><button class="nav" data-page="assistant">✧ &nbsp; AI workspace <small>LOCAL</small></button>
+<div class="label recent">RECENT PROJECTS <button id="refresh">↻</button></div><div id="history" class="history">Your analyses will appear here.</div>
+<div class="side-bottom"><div class="profile"><span class="avatar">BR</span><div><b>Workspace</b><small>Private session</small></div><i></i></div><button id="theme">◐ &nbsp; Switch appearance</button></div></aside>
+<main><header><button id="menu" class="menu">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumb">Brief analyzer</b></div><div class="secure">● &nbsp; Secure session</div><button id="collapse" class="collapse">◧</button></header>
+<section class="page active" id="analyzer">
+<div class="hero"><div><div class="eyebrow">✦ &nbsp; PROJECT CLARITY, DELIVERED</div><h1>Turn vague requests<br>into <span>clear direction.</span></h1><p>Understand what your client asked for, uncover what's missing, and move forward with confidence.</p></div><div class="orb"><div>BR<sup>✦</sup></div></div></div>
+<div class="heading"><div><h2>Analyze a project request</h2><p>Start with a client email, message or project description.</p></div><small>01 / INPUT</small></div>
+<div class="panel input-panel"><div class="panel-head"><div><b>✎ &nbsp; Original client request</b><small>Paste the message exactly as you received it</small></div><span>▣ Private session</span></div>
+<input id="title" class="title" placeholder="Project name (optional)"><textarea id="source" placeholder="Paste the client's email or message here...&#10;&#10;Example: I need a modern website for my clothing business as soon as possible."></textarea>
+<div class="file-row"><label for="file">＋ Attach a file <small>PDF, DOCX, TXT, EML, images</small></label><input id="file" type="file" accept=".txt,.md,.eml,.pdf,.docx,.png,.jpg,.jpeg,.webp"><span id="chars">0 characters</span></div>
+<div class="submit-row"><small>● &nbsp; Processed by this app's backend</small><button id="analyze">✦ &nbsp; Analyze request &nbsp; →</button></div></div>
+<div id="results" class="hidden"><div class="heading result-heading"><div><h2>Project clarity report</h2><p>Review each finding against the original client wording.</p></div><div><button class="outline" id="txt">↓ TXT</button> <button class="outline" id="pdf">↓ PDF</button></div></div>
+<div class="summary"><b>✦ &nbsp; First-pass review complete</b><p id="summary"></p></div>
+<div class="metrics"><div><small>CONFIRMED</small><strong id="cc">0</strong><p>Explicitly stated</p></div><div><small>UNCLEAR</small><strong id="uc">0</strong><p>Needs clarification</p></div><div><small>MISSING</small><strong id="mc">0</strong><p>Not specified</p></div></div>
+<div class="columns"><article class="panel"><h3>✓ &nbsp; Confirmed requirements</h3><div id="confirmed"></div></article><article class="panel"><h3>! &nbsp; Unclear wording</h3><div id="unclear"></div></article><article class="panel"><h3>＋ &nbsp; Missing decisions</h3><div id="missing"></div></article></div>
+<div class="bottom-grid"><article class="panel"><h3>? &nbsp; Questions for your client <button id="copyq">Copy</button></h3><div id="questions"></div></article><article class="panel"><h3>✎ &nbsp; Editable project brief</h3><textarea id="brief"></textarea><div class="actions"><button class="outline" id="save">Save changes</button><button class="outline" id="copyb">Copy brief</button><small id="saved"></small></div></article></div>
+<p class="disclaimer">First-pass assistance only. Confirm scope and interpretation with your client.</p></div></section>
+<section class="page" id="assistant"><div class="assistant-grid"><div><div class="eyebrow">✦ &nbsp; YOUR PROJECT COMPANION</div><h1>Think through<br>the <span>details.</span></h1><p>Ask about project briefs, requirement clarity and client communication.</p><div class="notice"><b>ⓘ &nbsp; Gemini-powered workspace</b><small>Ask Gemini general questions, clarify requirements and analyze attached project reference images.</small></div></div>
+<div class="chat panel"><div class="chat-head"><div class="chat-mark">✦</div><div><b>BriefReady assistant</b><small>● Gemini AI</small></div><button id="clear">Clear</button></div><div class="messages" id="messages"><div class="welcome"><h3>What would you like to clarify?</h3><p>I can explain the analyzer labels and project-brief essentials.</p><button class="suggest">What makes a requirement unclear?</button><button class="suggest">What should a project brief include?</button><button class="suggest">What questions should I ask my client?</button></div></div>
+<div class="compose"><textarea id="chatInput" placeholder="Ask about your project brief..."></textarea><div><button id="voice">🎙 Dictate</button><label for="image">▧ Add image</label><input type="file" id="image" accept="image/*"><button id="send">↑</button></div><small>Do not include passwords, API keys or sensitive client information.</small></div></div></div></section>
+<footer>BRIEFREADY • PROJECT CLARITY WORKSPACE <span>Built for clearer collaboration.</span></footer></main></div><div id="toast"></div>
+<script src="{{ url_for('static',filename='js/app.js') }}" defer></script></body></html>
