@@ -170,9 +170,11 @@ def groq_request(
         GROQ_API_URL,
         data=body,
         headers={
-            "Authorization": "Bearer " + GROQ_API_KEY,
-            "Content-Type": "application/json"
-        },
+    "Authorization": "Bearer " + GROQ_API_KEY,
+    "Content-Type": "application/json",
+    "Accept": "application/json",
+    "User-Agent": "BriefReady/1.0 (Python)"
+},
         method="POST"
     )
 
