@@ -134,8 +134,13 @@ def gemini_client():
         raise RuntimeError("Gemini SDK is missing. Redeploy after installing requirements.txt.")
     return genai.Client(api_key=key)
 
+
 def gemini_model():
-    return os.environ.get("GEMINI_MODEL", "gemini-3.8-flash").strip()
+    return os.environ.get(
+        "GEMINI_MODEL",
+        "gemini-3.5-flash-lite"
+    ).strip()
+
 
 def call_gemini(contents, system_instruction=None, json_mode=False):
     client = gemini_client()
